@@ -786,6 +786,7 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 			if ( function_exists( 'wp_rand' ) ) {
 				return wp_rand( $min, $max );
 			}
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.rand_mt_rand -- fallback when wp_rand() is unavailable.
 			return mt_rand( $min, $max );
 		}
 
