@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 /**
  * iWorks_Rate - Dashboard Notification module.
  *
- * @version 2.3.2
+ * @version 2.3.3
  * @author  iworks (Marcin Pietrzak)
  *
  */
@@ -42,7 +42,7 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 		 * @since 1.0.1
 		 * @var   string
 		 */
-		private $version = '2.3.2';
+		private $version = '2.3.3';
 
 		/**
 		 * $wpdb->options field name.
@@ -568,7 +568,18 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 					continue;
 				}
 				$anniversary = intval( $item['last_anniversary_days'] / 365 );
-				if ( $anniversary < $item['last_anniversary'] ) {
+				/**
+				 * Show the anniversary notice only when a full year boundary
+				 * has been crossed and it was not already shown/dismissed.
+				 *
+				 * Without the "$anniversary < 1" check a brand-new install
+				 * (day 0: anniversary = 0, last_anniversary = 0) would
+				 * immediately qualify and the notice would be shown
+				 * right after activation.
+				 *
+				 * @since 2.3.3
+				 */
+				if ( $anniversary < 1 || $anniversary <= intval( $item['last_anniversary'] ) ) {
 					continue;
 				}
 				$choosen[] = $plugin_id;
