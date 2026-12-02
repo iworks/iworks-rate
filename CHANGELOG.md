@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   qualified as an anniversary. A full year boundary (`>= 1`) is now required,
   and anniversaries that have already been shown or dismissed are never repeated.
 
+### Security
+
+- Added a `manage_options` capability check to the `iworks_rate_button` AJAX
+  handler. Previously any logged-in user, regardless of role, could alter
+  notice snooze and dismissal data.
+- The Ko-fi URL in the donation widget is now built with `add_query_arg()`
+  and escaped with `esc_url()`, consistent with the other templates.
+
 ## [2.3.2] - 2025-10-14
 
 ### Fixed

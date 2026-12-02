@@ -311,30 +311,29 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 		 */
 		public function ajax_button() {
 			/**
-			 * Chekc nonce
+			 * Check capability.
+			 *
+			 * Notices are displayed to admins only, so only users
+			 * who can manage options should be able to interact
+			 * with this endpoint.
+			 *
+			 * @since 2.3.3
+			 */
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( null, 403 );
+			}
+			/**
+			 * Check nonce
 			 *
 			 * @since 2.1.4
 			 */
-			if ( ! check_ajax_referer( 'iworks-rate' ) ) {
+			if ( ! check_ajax_referer( 'iworks-rate', '_wpnonce', false ) ) {
 				wp_send_json_error();
 			}
-			/**
-			 * get plugin ID
-			 */
-			$nonce_value = sanitize_text_field( wp_unslash( filter_input( INPUT_POST, '_wpnonce', FILTER_DEFAULT ) ) );
-			if ( ! wp_verify_nonce( $nonce_value, 'iworks-rate' ) ) {
-				wp_send_json_error();
-			}
-			$plugin_id = sanitize_text_field( filter_input( INPUT_POST, 'plugin_id', FILTER_DEFAULT ) );
+			$plugin_id = sanitize_text_field( wp_unslash( filter_input( INPUT_POST, 'plugin_id', FILTER_DEFAULT ) ) );
 			if ( empty( $plugin_id ) ) {
 				wp_send_json_error();
 			}
-			/**
-			 * sanitize plugin_id
-			 *
-			 * @since 2.1.3
-			 */
-			$plugin_id = sanitize_text_field( $plugin_id );
 			if ( ! isset( $this->plugins[ $plugin_id ] ) ) {
 				wp_send_json_error();
 			}
@@ -345,7 +344,7 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 			 */
 			$value = '';
 			if ( isset( $_POST['button'] ) ) {
-				$value = sanitize_text_field( filter_input( INPUT_POST, 'button', FILTER_DEFAULT ) );
+				$value = sanitize_text_field( wp_unslash( $_POST['button'] ) );
 			}
 			switch ( $value ) {
 				case '':
