@@ -37,6 +37,16 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 	class iworks_rate {
 
 		/**
+		 * POST input reader (overridable in tests: filter_input()
+		 * cannot read superglobals from the CLI SAPI).
+		 *
+		 * @since 4.0.0
+		 */
+		protected function get_post_var( $name ) {
+			return filter_input( INPUT_POST, $name, FILTER_DEFAULT );
+		}
+
+		/**
 		 * This class version.
 		 *
 		 * @since 1.0.1
@@ -330,7 +340,7 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 			if ( ! check_ajax_referer( 'iworks-rate', '_wpnonce', false ) ) {
 				wp_send_json_error();
 			}
-			$plugin_id = sanitize_text_field( wp_unslash( filter_input( INPUT_POST, 'plugin_id', FILTER_DEFAULT ) ) );
+			$plugin_id = sanitize_text_field( wp_unslash( $this->get_post_var( 'plugin_id' ) ) );
 			if ( empty( $plugin_id ) ) {
 				wp_send_json_error();
 			}
