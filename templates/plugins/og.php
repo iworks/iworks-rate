@@ -1,12 +1,12 @@
 <?php
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 echo '<p>';
-esc_html_e( 'Would you like to boost your website sharing abilities?', 'IWORKS_RATE_TEXTDOMAIN' );
+esc_html_e( 'Do you want to boost the sharing abilities of your website?', 'IWORKS_RATE_TEXTDOMAIN' );
 echo '</p>';
 echo '<p>';
 printf(
 	/* translators: %s is a plugin name with url */
-	esc_html__( 'Don\'t wait, install plugin %s!', 'IWORKS_RATE_TEXTDOMAIN' ),
+	esc_html__( 'Do not wait. Install the plugin %s!', 'IWORKS_RATE_TEXTDOMAIN' ),
 	/* translators: %s is a plugin wp home name, %s plugin name */
 	sprintf(
 		'<a href="%s" target="_blank"><strong>%s</strong></a>',

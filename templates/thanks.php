@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 			</span></h4>
 <?php
 /* translators: %1$s: open anchor tag, %2$s: close anchor tag */
-$content = esc_html__( 'Please let us know what you think about our plugin. It is important that we can develop this tool. Thank you for all the ratings, reviews and donates. If you have a technical problem, please before you add a review %1$scheck our FAQ%2$s or contact us if you did not find help there. We will try to help you!', 'IWORKS_RATE_TEXTDOMAIN' );
+$content = esc_html__( 'Please let us know what you think about our plugin. Your feedback helps us develop this tool. Thank you for all the ratings, reviews and donations. If you have a technical problem, %1$scheck our FAQ%2$s before you add a review. If the FAQ does not help, contact us. We will try to help you!', 'IWORKS_RATE_TEXTDOMAIN' );
 echo wp_kses_post( wpautop( sprintf( $content, sprintf( '<a href="%s#faq" target="_blank">', esc_url( $args['url'] ) ), '</a>' ) ) );
 ?>
 		<div class="iworks-rate-buttons">
@@ -38,7 +38,7 @@ echo wp_kses_post( wpautop( sprintf( $content, sprintf( '<a href="%s#faq" target
 <?php } ?>
 			<a data-action="donate" href="https://ko-fi.com/iworks/?utm_source=<?php echo esc_url( $args['slug'] ); ?>&utm_medium=notice-thanks" target="_blank" class="iworks-rate-button iworks-rate-button--green dashicons-heart" ><?php echo esc_html__( 'Provide us a coffee', 'IWORKS_RATE_TEXTDOMAIN' ); ?></a>
 <?php if ( intval( $args['rated'] ) === 0 ) { ?>
-			<button type="button" data-action="hide" class="iworks-rate-button iworks-rate-button--blue" ><?php echo esc_html__( 'I added review, do not show again', 'IWORKS_RATE_TEXTDOMAIN' ); ?></button>
+			<button type="button" data-action="hide" class="iworks-rate-button iworks-rate-button--blue" ><?php echo esc_html__( 'I added a review, do not show again', 'IWORKS_RATE_TEXTDOMAIN' ); ?></button>
 <?php } ?>
 		</div>
 	</div>

@@ -8,7 +8,7 @@ echo '<p>';
 echo wp_kses_post(
 	sprintf(
 		/* translators: %1$s: open anchor tag, %2$s: close anchor tag, %3$s: open anchor tag, %4$s: close anchor tag */
-		__( 'Please %1$scheck our FAQ%2$s before adding a thread with technical problem. If you do not find help there, %3$scheck support forum%4$s for similar problems.', 'IWORKS_RATE_TEXTDOMAIN' ),
+		__( 'Please %1$scheck our FAQ%2$s before you add a thread with a technical problem. If you do not find help there, %3$scheck the support forum%4$s for similar problems.', 'IWORKS_RATE_TEXTDOMAIN' ),
 		'<a href="' . esc_url( $args['url'] ) . '#faq" target="_blank">',
 		'</a>',
 		'<a href="' . esc_url( $args['support_url'] ) . '" target="_blank">',
@@ -23,7 +23,10 @@ echo '<p class="iworks-rate-center">';
 echo '</p>';
 echo '<p>';
 echo wp_kses_post(
-	__( 'Do you like our plugin? Could you rate him? Please let us know what you think about our plugin. It is important that we can develop this tool. Thank you for all the ratings, reviews and donates.', 'IWORKS_RATE_TEXTDOMAIN' )
+	__(
+		'Do you like our plugin? Can you rate it? Please let us know what you think.',
+		'IWORKS_RATE_TEXTDOMAIN'
+	)
 );
 echo '</p>';
 echo '<p class="iworks-rate-center">';
