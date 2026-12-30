@@ -283,12 +283,21 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 			/**
 			 * check last anniversary days
 			 *
-			 * @since 2.3.0
+			 * Recomputed on every registration so the day counter grows
+			 * with the age of the installation. Computing it only once
+			 * froze it at 0 days for installs registered after 2.3.0,
+			 * which made the first anniversary notice unreachable.
+			 *
+			 * @since 4.0.0
 			 */
-			if ( ! isset( $this->stored[ $plugin_id ]['last_anniversary_days'] ) ) {
-				$this->stored[ $plugin_id ]['last_anniversary_days'] = floor(
-					( time() - $this->stored[ $plugin_id ]['registered'] ) / ( 60 * 60 * 24 )
-				);
+			$last_anniversary_days = floor(
+				( time() - $this->stored[ $plugin_id ]['registered'] ) / ( 60 * 60 * 24 )
+			);
+			if (
+				! isset( $this->stored[ $plugin_id ]['last_anniversary_days'] )
+				|| $this->stored[ $plugin_id ]['last_anniversary_days'] !== $last_anniversary_days
+			) {
+				$this->stored[ $plugin_id ]['last_anniversary_days'] = $last_anniversary_days;
 				$update = true;
 			}
 			/**
