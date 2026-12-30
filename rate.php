@@ -3,7 +3,7 @@
 Class Name: iWorks Rate
 Class URI: https://github.com/iworks/iworks-rate
 Description: Dashboard Notification module.
-Version: 2.3.4
+Version: 2.4.0
 Author: Marcin Pietrzak
 Author URI: http://iworks.pl/
 License: GPLv3 or later
@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 /**
  * iWorks_Rate - Dashboard Notification module.
  *
- * @version 2.3.4
+ * @version 2.4.0
  * @author  iworks (Marcin Pietrzak)
  *
  */
@@ -40,7 +40,7 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 		 * POST input reader (overridable in tests: filter_input()
 		 * cannot read superglobals from the CLI SAPI).
 		 *
-		 * @since 2.3.4
+		 * @since 2.4.0
 		 */
 		protected function get_post_var( $name ) {
 			return filter_input( INPUT_POST, $name, FILTER_DEFAULT );
@@ -52,7 +52,7 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 		 * @since 1.0.1
 		 * @var   string
 		 */
-		private $version = '2.3.4';
+		private $version = '2.4.0';
 
 		/**
 		 * $wpdb->options field name.
@@ -288,7 +288,7 @@ if ( ! class_exists( 'iworks_rate' ) ) {
 			 * froze it at 0 days for installs registered after 2.3.0,
 			 * which made the first anniversary notice unreachable.
 			 *
-			 * @since 2.3.4
+			 * @since 2.4.0
 			 */
 			$last_anniversary_days = floor(
 				( time() - $this->stored[ $plugin_id ]['registered'] ) / ( 60 * 60 * 24 )
